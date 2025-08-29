@@ -1,0 +1,137 @@
+/* ============================================================
+   Estilos base: tipografía y resets ligeros para parecerse a la maqueta
+   ============================================================ */
+:root{
+  --gris: #222;
+  --gris-suave: #444;
+  --azul: #0a66c2;
+  --borde: rgba(0,0,0,.08);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  /* En la maqueta se ve tipografía con serif */
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: var(--gris);
+  line-height: 1.55;
+  padding: 28px;         /* margen exterior similar a la imagen */
+}
+
+/* ============================================================
+   Título principal centrado
+   ============================================================ */
+h1{
+  text-align: center;
+  font-size: 2rem;       /* tamaño aproximado al de la imagen */
+  margin: 0 0 12px 0;
+  font-weight: 700;
+}
+
+/* ============================================================
+   Botones de acciones (Parte II)
+   ============================================================ */
+.botones{
+  text-align: center;
+  margin: 8px 0 22px 0;
+}
+
+.botones button{
+  appearance: none;
+  border: 1px solid var(--borde);
+  padding: 9px 14px;
+  margin: 4px;
+  border-radius: 7px;
+  cursor: pointer;
+  background: white;
+  color: var(--gris-suave);
+  font-family: inherit;
+}
+
+.botones button:hover{
+  border-color: var(--gris-suave);
+  color: var(--azul);
+}
+
+/* ============================================================
+   Maquetación en dos columnas como la imagen
+   Izquierda más estrecha, derecha más ancha
+   ============================================================ */
+.contenedor{
+  display: grid;
+  grid-template-columns: 1fr 2fr;  /* izquierda 1, derecha 2 */
+  gap: 38px;                       /* separación amplia */
+}
+
+/* Subtítulos h2 */
+h2{
+  font-size: 1.35rem;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+/* ------- Lista de 'Datos del libro' ------- */
+.datos{
+  margin: 0;
+  padding-left: 18px;  /* sangría para las viñetas, como la maqueta */
+}
+
+.datos li{
+  margin: 6px 0;
+}
+
+/* ------- Contenido de la derecha ------- */
+.col-der p{
+  text-align: justify; /* justificado como se observa en la imagen */
+  margin: 10px 0;
+}
+
+/* ============================================================
+   Sección 'Contenido del libro' (3 columnas)
+   ============================================================ */
+.contenido-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.contenido-grid .item p{
+  text-align: justify;
+  margin: 0;
+}
+
+/* Estado alternativo: cuando se "ordena" a filas (una debajo de otra) */
+.contenido-grid.stack{
+  grid-template-columns: 1fr;  /* todas apilan en una sola columna */
+}
+
+/* ============================================================
+   Imagen insertada dinámicamente debajo de 'Datos del libro'
+   ============================================================ */
+#imagen-contenedor{
+  margin-top: 14px;
+}
+
+#imagen-contenedor img{
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+
+/* ============================================================
+   Tema alterno para 'Descripción del libro' (al presionar el botón)
+   Cambia el color del subtítulo y de todo el texto de esa sección.
+   ============================================================ */
+#descripcion.color-alt h2#subtitulo-descripcion{
+  color: #8b0000; /* darkred */
+}
+#descripcion.color-alt p{
+  color: #0b3d91; /* azul oscuro para el cuerpo */
+}
